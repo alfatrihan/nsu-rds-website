@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Faculty and Staff Directory - North South University, NSU RDS 2026 prototype (synthetic data).">
+  <title>Faculty &amp; Staff Directory | NSU RDS 2026</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-auth="out" data-role="">
+
+<!-- ================= SIGN-IN (shown when signed out) ================= -->
+<div class="login-screen login-only" id="loginScreen">
+  <div class="login-card">
+    <div class="login-brand">
+      <span class="brand-logo">NSU</span>
+      <div>
+        <h1>Faculty &amp; Staff Directory</h1>
+        <p>NSU RDS 2026 &middot; Sign in to continue</p>
+      </div>
+    </div>
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="loginUser">User ID or email</label>
+        <input class="input" id="loginUser" name="username" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="loginPass">Password</label>
+        <input class="input" id="loginPass" name="password" type="password" autocomplete="current-password" required>
+      </div>
+      <div class="form-error" id="loginError" role="alert"></div>
+      <button class="btn btn-primary" type="submit">Sign in</button>
+    </form>
+    <p class="login-note">Demo system with synthetic data only. Not for real personal information.</p>
+    <div class="login-dev">
+      <button class="dev-btn" id="devInfoBtn" type="button" aria-haspopup="dialog" aria-controls="devDialog">
+        <span class="dev-dot" aria-hidden="true"></span> Developer info
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Developer info dialog -->
+<dialog class="dev-dialog" id="devDialog" aria-labelledby="devTitle">
+  <div class="dev-head">
+    <h3 id="devTitle">Developer info</h3>
+    <button class="dialog-close" type="button" data-dev-close aria-label="Close">&times;</button>
+  </div>
+  <div class="dev-body">
+    <p class="dev-course">CSE215 Programming Language II &middot; Fall 2026</p>
+    <p class="dev-course">NSU RDS 2026 &middot; Team 04 &middot; Faculty and Staff Management</p>
+    <div class="dev-person">
+      <span class="dev-label">Developer</span>
+      <span class="dev-name">Alfat Rihan</span>
+    </div>
+    <div class="dev-person dev-faculty">
+      <span class="dev-label">Faculty</span>
+      <span class="dev-course-name">Prof. Miftahur Rahman, Ph.D.</span>
+    </div>
+  </div>
+  <div class="dev-foot">
+    <button class="btn btn-primary" type="button" data-dev-close>Close</button>
+  </div>
+</dialog>
+
+<!-- ================= APPLICATION (shown when signed in) ================= -->
+<header class="site-header app-only">
+  <div class="container">
+    <a class="brand" href="#top">
+      <span class="brand-logo">NSU</span>
+      <div>
+        <div class="brand-title">Faculty &amp; Staff Directory</div>
+        <div class="brand-sub">North South University</div>
+      </div>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" type="button">Menu</button>
+    <nav class="site-nav" id="siteNav" aria-label="Main">
+      <a href="#dashboard" data-roles="admin">Dashboard</a>
+      <a href="#profile" data-roles="faculty staff">My profile</a>
+      <a href="#directory" data-roles="admin faculty staff student">Directory</a>
+      <a href="#reports" data-roles="admin">Reports</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="user-box">
+      <div>
+        <div class="user-name" id="userName"></div>
+        <div class="user-role" id="userRole"></div>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button">Sign out</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero app-only" id="top">
+  <div class="container">
+    <h2>Faculty &amp; Staff Directory</h2>
+    <p>Browse, search and manage the faculty and staff records of North South University.</p>
+  </div>
+</section>
+
+<main class="container app-only">
+
+  <div class="banner banner-warn" id="unsavedBanner" hidden role="status">
+    <div><strong>You have unsaved changes.</strong> Export a copy to keep them.</div>
+    <div class="banner-actions">
+      <button class="btn btn-primary btn-sm" id="exportBtn" type="button" data-roles="admin">Export CSV</button>
+    </div>
+  </div>
+
+  <!-- ================= DASHBOARD (admin) ================= -->
+  <section id="dashboard" class="section" data-roles="admin">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">Dashboard</h2>
+        <p class="section-desc">Overview of everyone in the directory.</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat-card"><span class="stat-value" id="statTotal">0</span><span class="stat-caption">Total people</span></div>
+      <div class="stat-card accent-blue"><span class="stat-value" id="statFaculty">0</span><span class="stat-caption">Faculty</span></div>
+      <div class="stat-card accent-green"><span class="stat-value" id="statStaff">0</span><span class="stat-caption">Staff</span></div>
+      <div class="stat-card accent-amber"><span class="stat-value" id="statLeave">0</span><span class="stat-caption">On leave</span></div>
+    </div>
+  </section>
+
+  <!-- ================= MY PROFILE (faculty, staff) ================= -->
+  <section id="profile" class="section" data-roles="faculty staff">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">My profile</h2>
+        <p class="section-desc">Your directory record. Contact changes go through the administrator.</p>
+      </div>
+    </div>
+    <div class="panel" id="profileCard"></div>
+  </section>
+
+  <!-- ================= DIRECTORY (all signed-in roles) ================= -->
+  <section id="directory" class="section" data-roles="admin faculty staff student">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title" id="directoryTitle">Directory</h2>
+        <p class="section-desc" id="directoryDesc"></p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="toolbar-filters">
+        <input class="input" type="search" id="searchBox" placeholder="e.g. FAC001, Arifa, ECE, phone number" aria-label="Search directory">
+        <select class="select" id="deptFilter" aria-label="Filter by department"></select>
+        <select class="select" id="typeFilter" aria-label="Filter by type">
+          <option value="">All types</option>
+          <option value="FACULTY">Faculty</option>
+          <option value="STAFF">Staff</option>
+        </select>
+        <select class="select" id="statusFilter" aria-label="Filter by status"></select>
+      </div>
+      <div class="toolbar-actions">
+        <button class="btn btn-primary" id="addBtn" type="button" data-roles="admin">+ Add record</button>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <div class="table-scroll">
+        <table class="data">
+          <thead>
+            <tr>
+              <th data-sort="faculty_id">ID</th>
+              <th data-sort="full_name">Full name</th>
+              <th data-sort="designation">Designation</th>
+              <th data-sort="department_code">Dept.</th>
+              <th data-sort="email">Email</th>
+              <th data-sort="phone" class="col-phone">Phone</th>
+              <th data-sort="person_type">Type</th>
+              <th data-sort="employment_status">Status</th>
+              <th class="admin-only"><span class="visually-hidden">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="empty-state" id="emptyState" hidden>No records match your search or filters.</div>
+      <div class="table-foot">
+        <span id="tableCount"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= REPORTS (admin) ================= -->
+  <section id="reports" class="section" data-roles="admin">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">Reports</h2>
+        <p class="section-desc">Member counts calculated from the current data.</p>
+      </div>
+    </div>
+    <div class="reports-grid">
+      <div class="panel">
+        <h3 class="panel-title">Members per department</h3>
+        <div id="deptBars"></div>
+        <p class="panel-note" id="deptNote"></p>
+      </div>
+      <div class="panel">
+        <h3 class="panel-title">Records per employment status</h3>
+        <div id="statusBars"></div>
+        <p class="panel-note" id="statusNote"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT (all roles) ================= -->
+  <section id="about" class="section">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">About</h2>
+        <p class="section-desc">Faculty and staff records module of the NSU RDS 2026 prototype.</p>
+      </div>
+    </div>
+    <div class="about-grid">
+      <div class="panel">
+        <h3 class="panel-title">Project</h3>
+        <p>NSU RDS 2026 is a prototype registration and advising system for North South University. This module keeps the directory of faculty and staff members, with their department, designation and employment status.</p>
+        <p class="about-gap">Course: CSE215 Programming Language II, Fall 2026. Instructor: Prof. Miftahur Rahman, Ph.D.</p>
+      </div>
+      <div class="panel">
+        <h3 class="panel-title">Team</h3>
+        <table class="team-table">
+          <thead><tr><th>Member</th><th>Student ID</th></tr></thead>
+          <tbody>
+            <tr><td>Ehsun Mahi</td><td>2514358042</td></tr>
+            <tr><td>Alfat Rihan</td><td>2521463042</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <h3 class="panel-title">Features</h3>
+        <ul>
+          <li><strong>Sign-in:</strong> role-based views for administrators, faculty, staff and students.</li>
+          <li><strong>Directory:</strong> search, filter, sort and (for administrators) add and remove records.</li>
+          <li><strong>Reports:</strong> member counts by department and by employment status.</li>
+          <li><strong>Export:</strong> administrators can download the current list as a CSV file.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer app-only">
+  <div class="container">
+    <span>North South University &middot; CSE215 Programming Language II &middot; Fall 2026</span>
+    <span>Synthetic demo data &middot; &copy; <span id="year"></span></span>
+  </div>
+</footer>
+
+<!-- Add record dialog (administrators) -->
+<dialog class="form-dialog" id="addDialog" aria-labelledby="addTitle">
+  <div class="dialog-head">
+    <h3 id="addTitle">Add a faculty or staff record</h3>
+    <button class="dialog-close" type="button" data-close aria-label="Close">&times;</button>
+  </div>
+  <form id="addForm" novalidate>
+    <div class="dialog-body">
+      <div class="form-grid">
+        <div class="field">
+          <label for="fId">ID</label>
+          <input class="input" id="fId" name="faculty_id" placeholder="FAC013" maxlength="8" required>
+          <span class="hint">FAC or STF + 3 to 5 digits</span>
+        </div>
+        <div class="field">
+          <label for="fType">Type</label>
+          <select class="select" id="fType" name="person_type" required>
+            <option value="FACULTY">Faculty</option>
+            <option value="STAFF">Staff</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="fName">Full name</label>
+          <input class="input" id="fName" name="full_name" maxlength="120" required>
+        </div>
+        <div class="field">
+          <label for="fDesig">Designation</label>
+          <input class="input" id="fDesig" name="designation" maxlength="60" required>
+        </div>
+        <div class="field">
+          <label for="fDept">Department</label>
+          <select class="select" id="fDept" name="department_code" required></select>
+        </div>
+        <div class="field">
+          <label for="fEmail">Email</label>
+          <input class="input" id="fEmail" name="email" type="email" maxlength="160" required>
+        </div>
+        <div class="field">
+          <label for="fPhone">Mobile (optional)</label>
+          <input class="input" id="fPhone" name="phone" maxlength="20" placeholder="+880 1XXX-XXXXXX">
+          <span class="hint">Bangladesh mobile, e.g. 01XXXXXXXXX</span>
+        </div>
+        <div class="field">
+          <label for="fStatus">Status</label>
+          <select class="select" id="fStatus" name="employment_status" required></select>
+        </div>
+      </div>
+      <div class="form-error" id="formError" role="alert"></div>
+    </div>
+    <div class="dialog-foot">
+      <button class="btn btn-ghost" type="button" data-close>Cancel</button>
+      <button class="btn btn-primary" type="submit">Add record</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast-stack" id="toasts" aria-live="polite"></div>
+
+<!-- DATA:START -->
+<script type="text/csv" id="faculty-data">
+faculty_id,full_name,designation,department_code,email,phone,person_type,employment_status
+FAC001,Arifa Rahman,Professor,ECE,fac001@nsu-demo.example,+880181234601,FACULTY,ACTIVE
+FAC002,Nazmul Karim,Associate Professor,ECE,fac002@nsu-demo.example,+880181234602,FACULTY,ACTIVE
+FAC003,Shahnaz Haque,Professor,ECE,fac003@nsu-demo.example,+880181234603,FACULTY,ACTIVE
+FAC004,Tanjim Alam,Assistant Professor,ECE,fac004@nsu-demo.example,+880181234604,FACULTY,ACTIVE
+FAC005,Rukhsana Chowdhury,Lecturer,ECE,fac005@nsu-demo.example,+880181234605,FACULTY,ACTIVE
+FAC006,Shafiqul Islam,Lecturer,ECE,fac006@nsu-demo.example,+880181234606,FACULTY,ACTIVE
+FAC007,Mahbubul Haque,Professor,MAT,fac007@nsu-demo.example,+880181234607,FACULTY,ACTIVE
+FAC008,Nilufar Yasmin,Associate Professor,MAT,fac008@nsu-demo.example,+880181234608,FACULTY,ACTIVE
+FAC009,Kamrul Hasan,Professor,MGT,fac009@nsu-demo.example,+880181234609,FACULTY,ACTIVE
+FAC010,Sabrina Akhter,Associate Professor,MGT,fac010@nsu-demo.example,+880181234610,FACULTY,ON_LEAVE
+FAC011,Abdul Mannan,Professor,ECO,fac011@nsu-demo.example,+880181234611,FACULTY,ACTIVE
+FAC012,Farhana Yasmin,Professor,ENH,fac012@nsu-demo.example,+880181234612,FACULTY,ACTIVE
+STF001,Rezaul Haque,Registrar,MGT,stf001@nsu-demo.example,+880181234613,STAFF,ACTIVE
+STF002,Nasrin Sultana,Accounts Officer,ECO,stf002@nsu-demo.example,+880181234614,STAFF,ACTIVE
+STF003,Mizanur Rahman,Administrative Officer,ECE,stf003@nsu-demo.example,+880181234615,STAFF,ACTIVE
+FAC013,Farzana Mridha,Professor,MAT,fac013@nsu-demo.example,+8801812000013,FACULTY,ON_LEAVE
+FAC014,Zakir Hoque,Lecturer,ENH,fac014@nsu-demo.example,+8801812000014,FACULTY,ACTIVE
+FAC015,Sharmin Talukder,Lecturer,MAT,fac015@nsu-demo.example,+8801812000015,FACULTY,ACTIVE
+FAC016,Badrul Chowdhury,Assistant Professor,ECE,fac016@nsu-demo.example,+8801812000016,FACULTY,ACTIVE
+FAC017,Shamim Talukder,Assistant Professor,MAT,fac017@nsu-demo.example,+8801812000017,FACULTY,ACTIVE
+FAC018,Papia Hasan,Lecturer,ENH,fac018@nsu-demo.example,+8801812000018,FACULTY,ACTIVE
+FAC019,Sharmin Mridha,Professor,ENH,fac019@nsu-demo.example,+8801812000019,FACULTY,ACTIVE
+FAC020,Mehnaz Siddique,Associate Professor,ENH,fac020@nsu-demo.example,+8801812000020,FACULTY,ACTIVE
+FAC021,Lubna Hasan,Assistant Professor,ECO,fac021@nsu-demo.example,+8801812000021,FACULTY,ACTIVE
+FAC022,Quamrul Zaman,Lecturer,ECE,fac022@nsu-demo.example,+8801812000022,FACULTY,ACTIVE
+FAC023,Parveen Bhuiyan,Lecturer,ECO,fac023@nsu-demo.example,+8801812000023,FACULTY,ON_LEAVE
+FAC024,Lutfar Sarkar,Lecturer,ENH,fac024@nsu-demo.example,+8801812000024,FACULTY,ACTIVE
+FAC025,Abdullah Zaman,Associate Professor,MAT,fac025@nsu-demo.example,+8801812000025,FACULTY,ACTIVE
+FAC026,Mostafa Uddin,Professor,ENH,fac026@nsu-demo.example,+8801812000026,FACULTY,ACTIVE
+FAC027,Hasan Talukder,Associate Professor,ECE,fac027@nsu-demo.example,+8801812000027,FACULTY,ACTIVE
+FAC028,Sadia Talukder,Assistant Professor,ENH,fac028@nsu-demo.example,+8801812000028,FACULTY,ACTIVE
+FAC029,Mehnaz Hoque,Lecturer,ECO,fac029@nsu-demo.example,+8801812000029,FACULTY,ACTIVE
+FAC030,Mehnaz Malik,Professor,ECE,fac030@nsu-demo.example,+8801812000030,FACULTY,ACTIVE
+FAC031,Hafiz Bhuiyan,Lecturer,ENH,fac031@nsu-demo.example,+8801812000031,FACULTY,ON_LEAVE
+FAC032,Papia Kabir,Assistant Professor,ECO,fac032@nsu-demo.example,+8801812000032,FACULTY,ACTIVE
+FAC033,Iqbal Talukder,Lecturer,ENH,fac033@nsu-demo.example,+8801812000033,FACULTY,ACTIVE
+FAC034,Afsana Mondal,Assistant Professor,ECO,fac034@nsu-demo.example,+8801812000034,FACULTY,ON_LEAVE
+FAC035,Farzana Siddique,Assistant Professor,ECO,fac035@nsu-demo.example,+8801812000035,FACULTY,ON_LEAVE
+FAC036,Israt Sarkar,Lecturer,ECE,fac036@nsu-demo.example,+8801812000036,FACULTY,ACTIVE
+FAC037,Hafiz Talukder,Assistant Professor,ECE,fac037@nsu-demo.example,+8801812000037,FACULTY,ACTIVE
+FAC038,Lubna Sarkar,Associate Professor,ECO,fac038@nsu-demo.example,+8801812000038,FACULTY,ON_LEAVE
+FAC039,Badrul Ahmed,Lecturer,ENH,fac039@nsu-demo.example,+8801812000039,FACULTY,ACTIVE
+FAC040,Shamim Begum,Associate Professor,MAT,fac040@nsu-demo.example,+8801812000040,FACULTY,ACTIVE
+FAC041,Afsana Hoque,Assistant Professor,MGT,fac041@nsu-demo.example,+8801812000041,FACULTY,ACTIVE
+FAC042,Nasir Zaman,Lecturer,MAT,fac042@nsu-demo.example,+8801812000042,FACULTY,ACTIVE
+FAC043,Tanvir Zaman,Associate Professor,ENH,fac043@nsu-demo.example,+8801812000043,FACULTY,ACTIVE
+FAC044,Ummey Mondal,Professor,ECO,fac044@nsu-demo.example,+8801812000044,FACULTY,ACTIVE
+FAC045,Rubina Hossain,Assistant Professor,ENH,fac045@nsu-demo.example,+8801812000045,FACULTY,ACTIVE
+FAC046,Parveen Hossain,Associate Professor,ECO,fac046@nsu-demo.example,+8801812000046,FACULTY,ACTIVE
+FAC047,Farzana Rahman,Professor,ECE,fac047@nsu-demo.example,+8801812000047,FACULTY,ACTIVE
+FAC048,Ashraf Hasan,Professor,ECE,fac048@nsu-demo.example,+8801812000048,FACULTY,ACTIVE
+FAC049,Nasir Mondal,Lecturer,MGT,fac049@nsu-demo.example,+8801812000049,FACULTY,ON_LEAVE
+FAC050,Tanvir Siddique,Associate Professor,MAT,fac050@nsu-demo.example,+8801812000050,FACULTY,ACTIVE
+FAC051,Jahid Sarkar,Assistant Professor,ECO,fac051@nsu-demo.example,+8801812000051,FACULTY,ACTIVE
+FAC052,Nusrat Begum,Lecturer,ECE,fac052@nsu-demo.example,+8801812000052,FACULTY,ACTIVE
+FAC053,Rubina Islam,Professor,ENH,fac053@nsu-demo.example,+8801812000053,FACULTY,ON_LEAVE
+FAC054,Afsana Siddique,Associate Professor,ECO,fac054@nsu-demo.example,+8801812000054,FACULTY,ACTIVE
+FAC055,Hafiz Ahmed,Associate Professor,ENH,fac055@nsu-demo.example,+8801812000055,FACULTY,ACTIVE
+FAC056,Hafiz Uddin,Associate Professor,MAT,fac056@nsu-demo.example,+8801812000056,FACULTY,ACTIVE
+FAC057,Israt Rahman,Assistant Professor,ECO,fac057@nsu-demo.example,+8801812000057,FACULTY,ACTIVE
+FAC058,Lubna Begum,Lecturer,MGT,fac058@nsu-demo.example,+8801812000058,FACULTY,ACTIVE
+FAC059,Israt Malik,Lecturer,ECO,fac059@nsu-demo.example,+8801812000059,FACULTY,RETIRED
+FAC060,Shamim Sarkar,Assistant Professor,ECO,fac060@nsu-demo.example,+8801812000060,FACULTY,ACTIVE
+FAC061,Ummey Talukder,Lecturer,ECE,fac061@nsu-demo.example,+8801812000061,FACULTY,ACTIVE
+FAC062,Ummey Malik,Professor,MAT,fac062@nsu-demo.example,+8801812000062,FACULTY,ACTIVE
+FAC063,Badrul Siddique,Assistant Professor,ECO,fac063@nsu-demo.example,+8801812000063,FACULTY,ACTIVE
+FAC064,Shamim Islam,Professor,MGT,fac064@nsu-demo.example,+8801812000064,FACULTY,ACTIVE
+FAC065,Papia Hoque,Associate Professor,ECE,fac065@nsu-demo.example,+8801812000065,FACULTY,ACTIVE
+FAC066,Lutfar Hoque,Associate Professor,ENH,fac066@nsu-demo.example,+8801812000066,FACULTY,ACTIVE
+FAC067,Hasan Chowdhury,Assistant Professor,ECE,fac067@nsu-demo.example,+8801812000067,FACULTY,INACTIVE
+FAC068,Israt Chowdhury,Professor,MGT,fac068@nsu-demo.example,+8801812000068,FACULTY,ACTIVE
+FAC069,Ummey Mridha,Assistant Professor,ENH,fac069@nsu-demo.example,+8801812000069,FACULTY,ACTIVE
+FAC070,Mehnaz Mridha,Associate Professor,MGT,fac070@nsu-demo.example,+8801812000070,FACULTY,ACTIVE
+FAC071,Abdullah Sarkar,Assistant Professor,ECO,fac071@nsu-demo.example,+8801812000071,FACULTY,INACTIVE
+FAC072,Afsana Chowdhury,Associate Professor,ECE,fac072@nsu-demo.example,+8801812000072,FACULTY,ACTIVE
+STF004,Farzana Hoque,Librarian,MGT,stf004@nsu-demo.example,+8801813000004,STAFF,ACTIVE
+STF005,Zakir Bhuiyan,Registrar,ECO,stf005@nsu-demo.example,+8801813000005,STAFF,ACTIVE
+STF006,Jahid Bhuiyan,Lab Assistant,ECO,stf006@nsu-demo.example,+8801813000006,STAFF,RETIRED
+STF007,Hafiz Chowdhury,Librarian,ENH,stf007@nsu-demo.example,+8801813000007,STAFF,ACTIVE
+STF008,Rubina Malik,IT Officer,MGT,stf008@nsu-demo.example,+8801813000008,STAFF,INACTIVE
+STF009,Papia Akhter,IT Officer,ECE,stf009@nsu-demo.example,+8801813000009,STAFF,ACTIVE
+STF010,Sharmin Chowdhury,Office Assistant,ECO,stf010@nsu-demo.example,+8801813000010,STAFF,ACTIVE
+STF011,Wahida Mridha,Administrative Officer,ENH,stf011@nsu-demo.example,+8801813000011,STAFF,ACTIVE
+STF012,Farzana Islam,Assistant Registrar,ECE,stf012@nsu-demo.example,+8801813000012,STAFF,ACTIVE
+STF013,Ummey Hasan,Office Assistant,ECE,stf013@nsu-demo.example,+8801813000013,STAFF,ACTIVE
+STF014,Hasan Hasan,IT Officer,ECO,stf014@nsu-demo.example,+8801813000014,STAFF,ACTIVE
+STF015,Iqbal Sarkar,Administrative Officer,MAT,stf015@nsu-demo.example,+8801813000015,STAFF,ACTIVE
+STF016,Abdullah Hoque,IT Officer,MGT,stf016@nsu-demo.example,+8801813000016,STAFF,ACTIVE
+STF017,Kaniz Ahmed,Registrar,MGT,stf017@nsu-demo.example,+8801813000017,STAFF,ACTIVE
+STF018,Rafia Malik,Librarian,MAT,stf018@nsu-demo.example,+8801813000018,STAFF,INACTIVE
+STF019,Yasmin Begum,Accounts Officer,ENH,stf019@nsu-demo.example,+8801813000019,STAFF,ACTIVE
+STF020,Lubna Uddin,Office Assistant,MGT,stf020@nsu-demo.example,+8801813000020,STAFF,ACTIVE
+STF021,Iqbal Mridha,Registrar,ECE,stf021@nsu-demo.example,+8801813000021,STAFF,ACTIVE
+STF022,Kaniz Talukder,Registrar,MAT,stf022@nsu-demo.example,+8801813000022,STAFF,ACTIVE
+STF023,Lubna Hossain,IT Officer,MGT,stf023@nsu-demo.example,+8801813000023,STAFF,INACTIVE
+STF024,Kaniz Hoque,Office Assistant,MGT,stf024@nsu-demo.example,+8801813000024,STAFF,ACTIVE
+STF025,Sadia Siddique,Lab Assistant,ENH,stf025@nsu-demo.example,+8801813000025,STAFF,ACTIVE
+STF026,Papia Uddin,IT Officer,ECE,stf026@nsu-demo.example,+8801813000026,STAFF,ACTIVE
+STF027,Badrul Mondal,Librarian,ENH,stf027@nsu-demo.example,+8801813000027,STAFF,ACTIVE
+STF028,Wahida Kabir,Office Assistant,ENH,stf028@nsu-demo.example,+8801813000028,STAFF,ACTIVE
+</script>
+<script type="text/csv" id="department-data">
+department_code,department_name
+ECE,Electrical and Computer Engineering
+MAT,Mathematics and Physics
+MGT,Management
+ECO,Economics
+ENH,English and Humanities
+</script>
+<!-- DATA:END -->
+
+<script>
+  // Developer info dialog (login screen only; no data involved)
+  (function () {
+    var btn = document.getElementById('devInfoBtn');
+    var dlg = document.getElementById('devDialog');
+    if (!btn || !dlg) return;
+    btn.addEventListener('click', function () {
+      if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+    });
+    dlg.querySelectorAll('[data-dev-close]').forEach(function (b) {
+      b.addEventListener('click', function () { dlg.close(); });
+    });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  })();
+</script>
+<script src="js/app.js"></script>
+</body>
+</html>

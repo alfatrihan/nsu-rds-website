@@ -1,0 +1,101 @@
+faculty_id,full_name,designation,department_code,email,phone,person_type,employment_status
+FAC001,Arifa Rahman,Professor,ECE,fac001@nsu-demo.example,+880181234601,FACULTY,ACTIVE
+FAC002,Nazmul Karim,Associate Professor,ECE,fac002@nsu-demo.example,+880181234602,FACULTY,ACTIVE
+FAC003,Shahnaz Haque,Professor,ECE,fac003@nsu-demo.example,+880181234603,FACULTY,ACTIVE
+FAC004,Tanjim Alam,Assistant Professor,ECE,fac004@nsu-demo.example,+880181234604,FACULTY,ACTIVE
+FAC005,Rukhsana Chowdhury,Lecturer,ECE,fac005@nsu-demo.example,+880181234605,FACULTY,ACTIVE
+FAC006,Shafiqul Islam,Lecturer,ECE,fac006@nsu-demo.example,+880181234606,FACULTY,ACTIVE
+FAC007,Mahbubul Haque,Professor,MAT,fac007@nsu-demo.example,+880181234607,FACULTY,ACTIVE
+FAC008,Nilufar Yasmin,Associate Professor,MAT,fac008@nsu-demo.example,+880181234608,FACULTY,ACTIVE
+FAC009,Kamrul Hasan,Professor,MGT,fac009@nsu-demo.example,+880181234609,FACULTY,ACTIVE
+FAC010,Sabrina Akhter,Associate Professor,MGT,fac010@nsu-demo.example,+880181234610,FACULTY,ON_LEAVE
+FAC011,Abdul Mannan,Professor,ECO,fac011@nsu-demo.example,+880181234611,FACULTY,ACTIVE
+FAC012,Farhana Yasmin,Professor,ENH,fac012@nsu-demo.example,+880181234612,FACULTY,ACTIVE
+STF001,Rezaul Haque,Registrar,MGT,stf001@nsu-demo.example,+880181234613,STAFF,ACTIVE
+STF002,Nasrin Sultana,Accounts Officer,ECO,stf002@nsu-demo.example,+880181234614,STAFF,ACTIVE
+STF003,Mizanur Rahman,Administrative Officer,ECE,stf003@nsu-demo.example,+880181234615,STAFF,ACTIVE
+FAC013,Farzana Mridha,Professor,MAT,fac013@nsu-demo.example,+8801812000013,FACULTY,ON_LEAVE
+FAC014,Zakir Hoque,Lecturer,ENH,fac014@nsu-demo.example,+8801812000014,FACULTY,ACTIVE
+FAC015,Sharmin Talukder,Lecturer,MAT,fac015@nsu-demo.example,+8801812000015,FACULTY,ACTIVE
+FAC016,Badrul Chowdhury,Assistant Professor,ECE,fac016@nsu-demo.example,+8801812000016,FACULTY,ACTIVE
+FAC017,Shamim Talukder,Assistant Professor,MAT,fac017@nsu-demo.example,+8801812000017,FACULTY,ACTIVE
+FAC018,Papia Hasan,Lecturer,ENH,fac018@nsu-demo.example,+8801812000018,FACULTY,ACTIVE
+FAC019,Sharmin Mridha,Professor,ENH,fac019@nsu-demo.example,+8801812000019,FACULTY,ACTIVE
+FAC020,Mehnaz Siddique,Associate Professor,ENH,fac020@nsu-demo.example,+8801812000020,FACULTY,ACTIVE
+FAC021,Lubna Hasan,Assistant Professor,ECO,fac021@nsu-demo.example,+8801812000021,FACULTY,ACTIVE
+FAC022,Quamrul Zaman,Lecturer,ECE,fac022@nsu-demo.example,+8801812000022,FACULTY,ACTIVE
+FAC023,Parveen Bhuiyan,Lecturer,ECO,fac023@nsu-demo.example,+8801812000023,FACULTY,ON_LEAVE
+FAC024,Lutfar Sarkar,Lecturer,ENH,fac024@nsu-demo.example,+8801812000024,FACULTY,ACTIVE
+FAC025,Abdullah Zaman,Associate Professor,MAT,fac025@nsu-demo.example,+8801812000025,FACULTY,ACTIVE
+FAC026,Mostafa Uddin,Professor,ENH,fac026@nsu-demo.example,+8801812000026,FACULTY,ACTIVE
+FAC027,Hasan Talukder,Associate Professor,ECE,fac027@nsu-demo.example,+8801812000027,FACULTY,ACTIVE
+FAC028,Sadia Talukder,Assistant Professor,ENH,fac028@nsu-demo.example,+8801812000028,FACULTY,ACTIVE
+FAC029,Mehnaz Hoque,Lecturer,ECO,fac029@nsu-demo.example,+8801812000029,FACULTY,ACTIVE
+FAC030,Mehnaz Malik,Professor,ECE,fac030@nsu-demo.example,+8801812000030,FACULTY,ACTIVE
+FAC031,Hafiz Bhuiyan,Lecturer,ENH,fac031@nsu-demo.example,+8801812000031,FACULTY,ON_LEAVE
+FAC032,Papia Kabir,Assistant Professor,ECO,fac032@nsu-demo.example,+8801812000032,FACULTY,ACTIVE
+FAC033,Iqbal Talukder,Lecturer,ENH,fac033@nsu-demo.example,+8801812000033,FACULTY,ACTIVE
+FAC034,Afsana Mondal,Assistant Professor,ECO,fac034@nsu-demo.example,+8801812000034,FACULTY,ON_LEAVE
+FAC035,Farzana Siddique,Assistant Professor,ECO,fac035@nsu-demo.example,+8801812000035,FACULTY,ON_LEAVE
+FAC036,Israt Sarkar,Lecturer,ECE,fac036@nsu-demo.example,+8801812000036,FACULTY,ACTIVE
+FAC037,Hafiz Talukder,Assistant Professor,ECE,fac037@nsu-demo.example,+8801812000037,FACULTY,ACTIVE
+FAC038,Lubna Sarkar,Associate Professor,ECO,fac038@nsu-demo.example,+8801812000038,FACULTY,ON_LEAVE
+FAC039,Badrul Ahmed,Lecturer,ENH,fac039@nsu-demo.example,+8801812000039,FACULTY,ACTIVE
+FAC040,Shamim Begum,Associate Professor,MAT,fac040@nsu-demo.example,+8801812000040,FACULTY,ACTIVE
+FAC041,Afsana Hoque,Assistant Professor,MGT,fac041@nsu-demo.example,+8801812000041,FACULTY,ACTIVE
+FAC042,Nasir Zaman,Lecturer,MAT,fac042@nsu-demo.example,+8801812000042,FACULTY,ACTIVE
+FAC043,Tanvir Zaman,Associate Professor,ENH,fac043@nsu-demo.example,+8801812000043,FACULTY,ACTIVE
+FAC044,Ummey Mondal,Professor,ECO,fac044@nsu-demo.example,+8801812000044,FACULTY,ACTIVE
+FAC045,Rubina Hossain,Assistant Professor,ENH,fac045@nsu-demo.example,+8801812000045,FACULTY,ACTIVE
+FAC046,Parveen Hossain,Associate Professor,ECO,fac046@nsu-demo.example,+8801812000046,FACULTY,ACTIVE
+FAC047,Farzana Rahman,Professor,ECE,fac047@nsu-demo.example,+8801812000047,FACULTY,ACTIVE
+FAC048,Ashraf Hasan,Professor,ECE,fac048@nsu-demo.example,+8801812000048,FACULTY,ACTIVE
+FAC049,Nasir Mondal,Lecturer,MGT,fac049@nsu-demo.example,+8801812000049,FACULTY,ON_LEAVE
+FAC050,Tanvir Siddique,Associate Professor,MAT,fac050@nsu-demo.example,+8801812000050,FACULTY,ACTIVE
+FAC051,Jahid Sarkar,Assistant Professor,ECO,fac051@nsu-demo.example,+8801812000051,FACULTY,ACTIVE
+FAC052,Nusrat Begum,Lecturer,ECE,fac052@nsu-demo.example,+8801812000052,FACULTY,ACTIVE
+FAC053,Rubina Islam,Professor,ENH,fac053@nsu-demo.example,+8801812000053,FACULTY,ON_LEAVE
+FAC054,Afsana Siddique,Associate Professor,ECO,fac054@nsu-demo.example,+8801812000054,FACULTY,ACTIVE
+FAC055,Hafiz Ahmed,Associate Professor,ENH,fac055@nsu-demo.example,+8801812000055,FACULTY,ACTIVE
+FAC056,Hafiz Uddin,Associate Professor,MAT,fac056@nsu-demo.example,+8801812000056,FACULTY,ACTIVE
+FAC057,Israt Rahman,Assistant Professor,ECO,fac057@nsu-demo.example,+8801812000057,FACULTY,ACTIVE
+FAC058,Lubna Begum,Lecturer,MGT,fac058@nsu-demo.example,+8801812000058,FACULTY,ACTIVE
+FAC059,Israt Malik,Lecturer,ECO,fac059@nsu-demo.example,+8801812000059,FACULTY,RETIRED
+FAC060,Shamim Sarkar,Assistant Professor,ECO,fac060@nsu-demo.example,+8801812000060,FACULTY,ACTIVE
+FAC061,Ummey Talukder,Lecturer,ECE,fac061@nsu-demo.example,+8801812000061,FACULTY,ACTIVE
+FAC062,Ummey Malik,Professor,MAT,fac062@nsu-demo.example,+8801812000062,FACULTY,ACTIVE
+FAC063,Badrul Siddique,Assistant Professor,ECO,fac063@nsu-demo.example,+8801812000063,FACULTY,ACTIVE
+FAC064,Shamim Islam,Professor,MGT,fac064@nsu-demo.example,+8801812000064,FACULTY,ACTIVE
+FAC065,Papia Hoque,Associate Professor,ECE,fac065@nsu-demo.example,+8801812000065,FACULTY,ACTIVE
+FAC066,Lutfar Hoque,Associate Professor,ENH,fac066@nsu-demo.example,+8801812000066,FACULTY,ACTIVE
+FAC067,Hasan Chowdhury,Assistant Professor,ECE,fac067@nsu-demo.example,+8801812000067,FACULTY,INACTIVE
+FAC068,Israt Chowdhury,Professor,MGT,fac068@nsu-demo.example,+8801812000068,FACULTY,ACTIVE
+FAC069,Ummey Mridha,Assistant Professor,ENH,fac069@nsu-demo.example,+8801812000069,FACULTY,ACTIVE
+FAC070,Mehnaz Mridha,Associate Professor,MGT,fac070@nsu-demo.example,+8801812000070,FACULTY,ACTIVE
+FAC071,Abdullah Sarkar,Assistant Professor,ECO,fac071@nsu-demo.example,+8801812000071,FACULTY,INACTIVE
+FAC072,Afsana Chowdhury,Associate Professor,ECE,fac072@nsu-demo.example,+8801812000072,FACULTY,ACTIVE
+STF004,Farzana Hoque,Librarian,MGT,stf004@nsu-demo.example,+8801813000004,STAFF,ACTIVE
+STF005,Zakir Bhuiyan,Registrar,ECO,stf005@nsu-demo.example,+8801813000005,STAFF,ACTIVE
+STF006,Jahid Bhuiyan,Lab Assistant,ECO,stf006@nsu-demo.example,+8801813000006,STAFF,RETIRED
+STF007,Hafiz Chowdhury,Librarian,ENH,stf007@nsu-demo.example,+8801813000007,STAFF,ACTIVE
+STF008,Rubina Malik,IT Officer,MGT,stf008@nsu-demo.example,+8801813000008,STAFF,INACTIVE
+STF009,Papia Akhter,IT Officer,ECE,stf009@nsu-demo.example,+8801813000009,STAFF,ACTIVE
+STF010,Sharmin Chowdhury,Office Assistant,ECO,stf010@nsu-demo.example,+8801813000010,STAFF,ACTIVE
+STF011,Wahida Mridha,Administrative Officer,ENH,stf011@nsu-demo.example,+8801813000011,STAFF,ACTIVE
+STF012,Farzana Islam,Assistant Registrar,ECE,stf012@nsu-demo.example,+8801813000012,STAFF,ACTIVE
+STF013,Ummey Hasan,Office Assistant,ECE,stf013@nsu-demo.example,+8801813000013,STAFF,ACTIVE
+STF014,Hasan Hasan,IT Officer,ECO,stf014@nsu-demo.example,+8801813000014,STAFF,ACTIVE
+STF015,Iqbal Sarkar,Administrative Officer,MAT,stf015@nsu-demo.example,+8801813000015,STAFF,ACTIVE
+STF016,Abdullah Hoque,IT Officer,MGT,stf016@nsu-demo.example,+8801813000016,STAFF,ACTIVE
+STF017,Kaniz Ahmed,Registrar,MGT,stf017@nsu-demo.example,+8801813000017,STAFF,ACTIVE
+STF018,Rafia Malik,Librarian,MAT,stf018@nsu-demo.example,+8801813000018,STAFF,INACTIVE
+STF019,Yasmin Begum,Accounts Officer,ENH,stf019@nsu-demo.example,+8801813000019,STAFF,ACTIVE
+STF020,Lubna Uddin,Office Assistant,MGT,stf020@nsu-demo.example,+8801813000020,STAFF,ACTIVE
+STF021,Iqbal Mridha,Registrar,ECE,stf021@nsu-demo.example,+8801813000021,STAFF,ACTIVE
+STF022,Kaniz Talukder,Registrar,MAT,stf022@nsu-demo.example,+8801813000022,STAFF,ACTIVE
+STF023,Lubna Hossain,IT Officer,MGT,stf023@nsu-demo.example,+8801813000023,STAFF,INACTIVE
+STF024,Kaniz Hoque,Office Assistant,MGT,stf024@nsu-demo.example,+8801813000024,STAFF,ACTIVE
+STF025,Sadia Siddique,Lab Assistant,ENH,stf025@nsu-demo.example,+8801813000025,STAFF,ACTIVE
+STF026,Papia Uddin,IT Officer,ECE,stf026@nsu-demo.example,+8801813000026,STAFF,ACTIVE
+STF027,Badrul Mondal,Librarian,ENH,stf027@nsu-demo.example,+8801813000027,STAFF,ACTIVE
+STF028,Wahida Kabir,Office Assistant,ENH,stf028@nsu-demo.example,+8801813000028,STAFF,ACTIVE
