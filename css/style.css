@@ -752,7 +752,37 @@ table.data tbody tr:hover { background: #f5f8ff; }
 }
 
 @media (max-width: 380px) {
-  .stats { grid-template-columns: 1fr; }
   .login-dev .dev-btn { width: 100%; justify-content: center; }
 }
 .student-card { margin-bottom: 18px; }
+
+/* ---- Header button contrast (Sign out on the navy header) ---- */
+.site-header .btn-ghost { color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); background: transparent; }
+.site-header .btn-ghost:hover { background: rgba(255, 255, 255, 0.12); border-color: #fff; }
+
+/* ---- Dashboard on phones ---- */
+@media (max-width: 860px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .stat-card { padding: 14px 14px 12px; min-width: 0; }
+  .stat-value { font-size: 24px; line-height: 1.1; overflow-wrap: anywhere; }
+  .stat-caption { font-size: 11px; letter-spacing: 0.4px; overflow-wrap: anywhere; }
+  .section-head .section-title { font-size: 20px; }
+  .section-desc { font-size: 13px; }
+  .user-name { font-size: 13px; }
+  .user-role { font-size: 11px; }
+  .site-header .btn-sm { padding: 6px 10px; }
+}
+@media (max-width: 380px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat-value { font-size: 20px; }
+  .stat-caption { font-size: 10px; }
+}
+
+/* Logo on phones: never clip the NSU text */
+@media (max-width: 600px) {
+  .brand-logo { width: auto; min-width: 42px; height: 36px; padding: 0 8px; font-size: 12px; letter-spacing: 0.2px; }
+}
+.brand-logo { display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
