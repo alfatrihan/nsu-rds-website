@@ -698,3 +698,61 @@ table.data tbody tr:hover { background: #f5f8ff; }
 .dev-name { font-size: 26px; }
 .dev-label { font-size: 13px; }
 .dev-foot { padding: 18px 26px; }
+.dev-faculty { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border-soft); }
+.dev-course-name { font-size: 15px; font-weight: 600; color: var(--text); }
+
+/* =====================================================
+   Phone layout (small screens)
+   ===================================================== */
+@media (max-width: 860px) {
+  .site-header .container { flex-wrap: wrap; gap: 10px; padding-top: 10px; padding-bottom: 10px; }
+  .user-box { width: 100%; justify-content: space-between; margin-left: 0; order: 3; }
+  .site-nav { top: auto; position: static; box-shadow: none; border-radius: 0 0 12px 12px; }
+  .toolbar-filters { width: 100%; }
+  .toolbar-filters .input, .toolbar-filters .select { flex: 1 1 100%; min-width: 0; }
+  .toolbar-actions { width: 100%; }
+  .toolbar-actions .btn { flex: 1; justify-content: center; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .reports-grid, .about-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  .site-header .brand-sub { display: none; }
+  .brand-logo { width: 36px; height: 36px; font-size: 12px; }
+  .brand-title { font-size: 15px; }
+  .hero { padding: 26px 0; border-radius: 0 0 16px 16px; }
+  .hero p { font-size: 14px; }
+
+  .stats { gap: 10px; }
+  .stat-card { padding: 14px; }
+  .stat-value { font-size: 24px; }
+
+  .table-card { border-radius: 12px; }
+  table.data { font-size: 13px; min-width: 620px; }
+  table.data th, table.data td { padding: 9px 10px; white-space: nowrap; }
+  table.data td.name { white-space: normal; min-width: 130px; }
+  .table-scroll { -webkit-overflow-scrolling: touch; }
+
+  .login-screen { padding: 16px; align-items: flex-start; }
+  .login-card { padding: 26px 20px 20px; margin: auto 0; }
+  .login-brand { margin-bottom: 20px; }
+  .login-brand h1 { font-size: 18px; }
+
+  .dev-dialog, .form-dialog { width: calc(100% - 20px); max-height: calc(100vh - 40px); overflow: auto; }
+  .dev-head, .dev-body, .dev-foot { padding-left: 18px; padding-right: 18px; }
+  .dev-name { font-size: 22px; }
+  .dialog-foot { flex-direction: column-reverse; gap: 8px; }
+  .dialog-foot .btn { width: 100%; justify-content: center; }
+  .banner { flex-direction: column; align-items: stretch; gap: 10px; }
+  .banner-actions .btn { width: 100%; }
+  .toast-stack { left: 12px; right: 12px; bottom: 12px; }
+  .panel { padding: 16px; }
+  .section-head { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
+
+@media (max-width: 380px) {
+  .stats { grid-template-columns: 1fr; }
+  .login-dev .dev-btn { width: 100%; justify-content: center; }
+}
+.student-card { margin-bottom: 18px; }

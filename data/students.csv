@@ -1,0 +1,101 @@
+student_id,full_name,department_code,program,batch,email,phone,academic_status
+2610000042,Mim Alam,MGT,BBA in Management,Spring 2026,mim.alam0@nsu-demo.example,01355761698,ACTIVE
+2254287042,Ruhul Begum,ENH,BA in English,Fall 2022,ruhul.begum1@nsu-demo.example,01668469788,WITHDRAWN
+2472297042,Tasnim Mia,MAT,BSc in Mathematics,Spring 2024,tasnim.mia2@nsu-demo.example,01908196727,ACTIVE
+2602822642,Tahmina Uddin,ECO,BSc in Economics,Spring 2026,tahmina.uddin3@nsu-demo.example,01878486488,PROBATION
+2512393642,Ruhul Islam,MGT,BBA in Management,Spring 2025,ruhul.islam4@nsu-demo.example,01940029787,ACTIVE
+2304505042,Shakil Uddin,ECO,BSc in Economics,Spring 2023,shakil.uddin5@nsu-demo.example,01687680457,ON_LEAVE
+2385596642,Mim Uddin,ENH,BA in English,Spring 2023,mim.uddin6@nsu-demo.example,01572671475,ACTIVE
+2454259642,Nafis Akter,ECO,BSc in Economics,Spring 2024,nafis.akter7@nsu-demo.example,01470107981,ACTIVE
+2647174042,Sadia Alam,ECE,BSc in Electrical and Computer Engineering,Spring 2026,sadia.alam8@nsu-demo.example,01984520599,ACTIVE
+2492474042,Rakib Islam,ECO,BSc in Economics,Fall 2024,rakib.islam9@nsu-demo.example,01729841622,ACTIVE
+2516677042,Ruhul Karim,MAT,BSc in Mathematics,Spring 2025,ruhul.karim10@nsu-demo.example,01736016105,ACTIVE
+2373197642,Rafi Begum,ECO,BSc in Economics,Fall 2023,rafi.begum11@nsu-demo.example,01547517799,ACTIVE
+2286335042,Lamia Begum,MAT,BSc in Mathematics,Fall 2022,lamia.begum12@nsu-demo.example,01695793186,ACTIVE
+2486140042,Tahmina Siddique,MAT,BSc in Mathematics,Spring 2024,tahmina.siddique13@nsu-demo.example,01380737028,ACTIVE
+2416008642,Sharmin Rahman,MAT,BSc in Mathematics,Fall 2024,sharmin.rahman14@nsu-demo.example,01826468616,ACTIVE
+2699346642,Nabila Rahman,MGT,BBA in Management,Spring 2026,nabila.rahman15@nsu-demo.example,01676472587,ACTIVE
+2536532642,Sumaiya Mia,ENH,BA in English,Fall 2025,sumaiya.mia16@nsu-demo.example,01941330175,ACTIVE
+2480861642,Hasib Akter,MAT,BSc in Mathematics,Fall 2024,hasib.akter17@nsu-demo.example,01352589831,ACTIVE
+2593754042,Priya Alam,MAT,BSc in Mathematics,Fall 2025,priya.alam18@nsu-demo.example,01749482141,ACTIVE
+2488200042,Sadia Sultana,ECE,BSc in Electrical and Computer Engineering,Fall 2024,sadia.sultana19@nsu-demo.example,01952185491,ACTIVE
+2208723042,Mehjabin Khan,MGT,BBA in Management,Fall 2022,mehjabin.khan20@nsu-demo.example,01306460013,ACTIVE
+2455251042,Sadia Ahmed,ENH,BA in English,Spring 2024,sadia.ahmed21@nsu-demo.example,01755799065,ON_LEAVE
+2277904642,Ruhul Sultana,ECE,BSc in Electrical and Computer Engineering,Fall 2022,ruhul.sultana22@nsu-demo.example,01858464506,ACTIVE
+2435129042,Mim Chowdhury,MGT,BBA in Management,Spring 2024,mim.chowdhury23@nsu-demo.example,01814659085,ACTIVE
+2421219642,Nusrat Uddin,ECE,BSc in Electrical and Computer Engineering,Fall 2024,nusrat.uddin24@nsu-demo.example,01491102859,ACTIVE
+2610724642,Ruhul Alam,MAT,BSc in Mathematics,Fall 2026,ruhul.alam25@nsu-demo.example,01566636322,ACTIVE
+2638238642,Asif Uddin,ENH,BA in English,Fall 2026,asif.uddin26@nsu-demo.example,01886423004,ON_LEAVE
+2662711042,Ruhul Khan,MGT,BBA in Management,Fall 2026,ruhul.khan27@nsu-demo.example,01491280845,ACTIVE
+2448604642,Nusrat Sultana,ECE,BSc in Electrical and Computer Engineering,Spring 2024,nusrat.sultana28@nsu-demo.example,01837038265,ACTIVE
+2496242042,Zara Khan,MGT,BBA in Management,Fall 2024,zara.khan29@nsu-demo.example,01935577879,ACTIVE
+2470578642,Mehjabin Sultana,ECO,BSc in Economics,Fall 2024,mehjabin.sultana30@nsu-demo.example,01470586021,ACTIVE
+2522256042,Rakib Uddin,MGT,BBA in Management,Fall 2025,rakib.uddin31@nsu-demo.example,01410839490,PROBATION
+2235714042,Rakib Begum,MAT,BSc in Mathematics,Fall 2022,rakib.begum32@nsu-demo.example,01711265844,WITHDRAWN
+2234402642,Asif Mia,MAT,BSc in Mathematics,Fall 2022,asif.mia33@nsu-demo.example,01444845263,ON_LEAVE
+2317625042,Ruhul Chowdhury,ENH,BA in English,Spring 2023,ruhul.chowdhury34@nsu-demo.example,01480258220,GRADUATED
+2412133042,Asif Siddique,ECE,BSc in Electrical and Computer Engineering,Spring 2024,asif.siddique35@nsu-demo.example,01951543829,ACTIVE
+2690599642,Sadia Chowdhury,ECO,BSc in Economics,Spring 2026,sadia.chowdhury36@nsu-demo.example,01316494157,ACTIVE
+2406628642,Rakib Begum,MAT,BSc in Mathematics,Fall 2024,rakib.begum37@nsu-demo.example,01957951117,ACTIVE
+2580978642,Priya Sultana,MAT,BSc in Mathematics,Spring 2025,priya.sultana38@nsu-demo.example,01456885576,ACTIVE
+2310273642,Arif Mia,ECO,BSc in Economics,Fall 2023,arif.mia39@nsu-demo.example,01455696327,PROBATION
+2344366642,Shakil Chowdhury,ECE,BSc in Electrical and Computer Engineering,Fall 2023,shakil.chowdhury40@nsu-demo.example,01547428435,GRADUATED
+2580346042,Priya Ahmed,MGT,BBA in Management,Spring 2025,priya.ahmed41@nsu-demo.example,01597660856,ACTIVE
+2397705042,Asif Mia,ECO,BSc in Economics,Fall 2023,asif.mia42@nsu-demo.example,01888365506,ACTIVE
+2244357642,Shakil Begum,MGT,BBA in Management,Fall 2022,shakil.begum43@nsu-demo.example,01459967750,ACTIVE
+2605757642,Tahmina Ahmed,MGT,BBA in Management,Fall 2026,tahmina.ahmed44@nsu-demo.example,01503784951,ACTIVE
+2322149642,Rakib Mia,ECE,BSc in Electrical and Computer Engineering,Spring 2023,rakib.mia45@nsu-demo.example,01325373924,WITHDRAWN
+2370049042,Ruhul Uddin,ENH,BA in English,Fall 2023,ruhul.uddin46@nsu-demo.example,01898210460,GRADUATED
+2561248042,Nafis Begum,MAT,BSc in Mathematics,Spring 2025,nafis.begum47@nsu-demo.example,01655559747,ACTIVE
+2692112642,Nusrat Sultana,ECO,BSc in Economics,Fall 2026,nusrat.sultana48@nsu-demo.example,01407547354,PROBATION
+2684018642,Farhana Islam,ENH,BA in English,Fall 2026,farhana.islam49@nsu-demo.example,01361884791,ACTIVE
+2671803042,Fahim Chowdhury,ECO,BSc in Economics,Fall 2026,fahim.chowdhury50@nsu-demo.example,01555218248,PROBATION
+2673874642,Tahmina Ahmed,ENH,BA in English,Fall 2026,tahmina.ahmed51@nsu-demo.example,01407336882,ACTIVE
+2641838042,Hasib Akter,MGT,BBA in Management,Fall 2026,hasib.akter52@nsu-demo.example,01972855689,ACTIVE
+2337325042,Imran Alam,ENH,BA in English,Fall 2023,imran.alam53@nsu-demo.example,01822290044,ACTIVE
+2655094042,Shakil Begum,MGT,BBA in Management,Spring 2026,shakil.begum54@nsu-demo.example,01472202269,ACTIVE
+2627725642,Rafi Khan,MAT,BSc in Mathematics,Fall 2026,rafi.khan55@nsu-demo.example,01758176252,ACTIVE
+2313807042,Jubayer Hossain,ECE,BSc in Electrical and Computer Engineering,Spring 2023,jubayer.hossain56@nsu-demo.example,01359450283,PROBATION
+2571095642,Asif Karim,MAT,BSc in Mathematics,Fall 2025,asif.karim57@nsu-demo.example,01923373528,PROBATION
+2458073642,Ayesha Akter,MGT,BBA in Management,Spring 2024,ayesha.akter58@nsu-demo.example,01834789713,ACTIVE
+2254637042,Priya Ahmed,MGT,BBA in Management,Fall 2022,priya.ahmed59@nsu-demo.example,01892123636,GRADUATED
+2492477642,Sharmin Siddique,MGT,BBA in Management,Fall 2024,sharmin.siddique60@nsu-demo.example,01745807986,ACTIVE
+2456714042,Imran Sultana,ECE,BSc in Electrical and Computer Engineering,Fall 2024,imran.sultana61@nsu-demo.example,01909549413,ACTIVE
+2327684042,Zara Ahmed,MGT,BBA in Management,Spring 2023,zara.ahmed62@nsu-demo.example,01729818847,GRADUATED
+2659125642,Mahmud Hossain,ECO,BSc in Economics,Fall 2026,mahmud.hossain63@nsu-demo.example,01539616271,PROBATION
+2439746642,Tahmina Alam,MAT,BSc in Mathematics,Fall 2024,tahmina.alam64@nsu-demo.example,01321890079,ACTIVE
+2519140642,Rafi Chowdhury,ECE,BSc in Electrical and Computer Engineering,Spring 2025,rafi.chowdhury65@nsu-demo.example,01976176667,WITHDRAWN
+2586644642,Nasif Uddin,ENH,BA in English,Fall 2025,nasif.uddin66@nsu-demo.example,01780905498,ACTIVE
+2387387042,Lamia Haque,ECO,BSc in Economics,Spring 2023,lamia.haque67@nsu-demo.example,01347587225,ACTIVE
+2306019042,Fahim Akter,MAT,BSc in Mathematics,Spring 2023,fahim.akter68@nsu-demo.example,01797921715,PROBATION
+2273532642,Ruma Karim,ENH,BA in English,Fall 2022,ruma.karim69@nsu-demo.example,01419479686,ACTIVE
+2513025642,Mim Khan,MAT,BSc in Mathematics,Spring 2025,mim.khan70@nsu-demo.example,01675406741,ACTIVE
+2448581642,Rakib Bhuiyan,ECE,BSc in Electrical and Computer Engineering,Spring 2024,rakib.bhuiyan71@nsu-demo.example,01491192974,ACTIVE
+2473860042,Sadia Sarkar,MGT,BBA in Management,Fall 2024,sadia.sarkar72@nsu-demo.example,01473963046,ON_LEAVE
+2529554642,Lamia Akter,MAT,BSc in Mathematics,Fall 2025,lamia.akter73@nsu-demo.example,01400382768,ACTIVE
+2610528642,Sabina Uddin,ECE,BSc in Electrical and Computer Engineering,Spring 2026,sabina.uddin74@nsu-demo.example,01843867786,ACTIVE
+2562501642,Tonmoy Chowdhury,MGT,BBA in Management,Spring 2025,tonmoy.chowdhury75@nsu-demo.example,01565552215,ACTIVE
+2333741642,Nabila Akter,ECO,BSc in Economics,Fall 2023,nabila.akter76@nsu-demo.example,01594170987,ACTIVE
+2402917042,Sharmin Haque,MGT,BBA in Management,Spring 2024,sharmin.haque77@nsu-demo.example,01538702723,ACTIVE
+2309608642,Ishrat Alam,ECO,BSc in Economics,Spring 2023,ishrat.alam78@nsu-demo.example,01759814143,PROBATION
+2310785642,Ishrat Hossain,ECE,BSc in Electrical and Computer Engineering,Fall 2023,ishrat.hossain79@nsu-demo.example,01676604721,ACTIVE
+2314924642,Priya Chowdhury,MGT,BBA in Management,Fall 2023,priya.chowdhury80@nsu-demo.example,01806972922,ACTIVE
+2557607642,Rafi Akter,ECO,BSc in Economics,Spring 2025,rafi.akter81@nsu-demo.example,01981922671,ACTIVE
+2398091042,Maliha Uddin,MGT,BBA in Management,Spring 2023,maliha.uddin82@nsu-demo.example,01819825162,ACTIVE
+2500041642,Mim Alam,MAT,BSc in Mathematics,Spring 2025,mim.alam83@nsu-demo.example,01988110806,PROBATION
+2431672042,Shuvo Khan,ECE,BSc in Electrical and Computer Engineering,Fall 2024,shuvo.khan84@nsu-demo.example,01413407898,ACTIVE
+2517656042,Nasif Uddin,MAT,BSc in Mathematics,Fall 2025,nasif.uddin85@nsu-demo.example,01849652754,WITHDRAWN
+2683504042,Mehedi Uddin,ENH,BA in English,Spring 2026,mehedi.uddin86@nsu-demo.example,01690220365,ACTIVE
+2429857642,Mim Hossain,MAT,BSc in Mathematics,Fall 2024,mim.hossain87@nsu-demo.example,01536532150,ACTIVE
+2683204042,Ruhul Hasan,MAT,BSc in Mathematics,Spring 2026,ruhul.hasan88@nsu-demo.example,01513794642,ACTIVE
+2510244042,Mim Alam,ENH,BA in English,Spring 2025,mim.alam89@nsu-demo.example,01423226940,ACTIVE
+2377402642,Ruma Bhuiyan,ECO,BSc in Economics,Fall 2023,ruma.bhuiyan90@nsu-demo.example,01440080509,PROBATION
+2302474042,Zara Haque,ECE,BSc in Electrical and Computer Engineering,Spring 2023,zara.haque91@nsu-demo.example,01699467056,ACTIVE
+2652597042,Hasib Sarkar,MAT,BSc in Mathematics,Spring 2026,hasib.sarkar92@nsu-demo.example,01517256651,PROBATION
+2647486642,Tanvir Khan,ENH,BA in English,Fall 2026,tanvir.khan93@nsu-demo.example,01789436752,ACTIVE
+2605178042,Jubayer Akter,ENH,BA in English,Spring 2026,jubayer.akter94@nsu-demo.example,01911377635,ACTIVE
+2410298042,Ayesha Islam,MAT,BSc in Mathematics,Fall 2024,ayesha.islam95@nsu-demo.example,01738571338,ACTIVE
+2559501042,Fahim Islam,ENH,BA in English,Spring 2025,fahim.islam96@nsu-demo.example,01636424065,ON_LEAVE
+2521275042,Zara Mia,ECO,BSc in Economics,Fall 2025,zara.mia97@nsu-demo.example,01581092713,ACTIVE
+2535355642,Hasib Uddin,MGT,BBA in Management,Fall 2025,hasib.uddin98@nsu-demo.example,01614371256,ACTIVE
+2679140042,Ruhul Begum,MGT,BBA in Management,Fall 2026,ruhul.begum99@nsu-demo.example,01853185850,ACTIVE

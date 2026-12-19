@@ -15,7 +15,7 @@
     { value: 'INACTIVE', label: 'Inactive', cls: 'inactive', bar: 'bar-gray' },
     { value: 'RETIRED', label: 'Retired', cls: 'retired', bar: 'bar-slate' }
   ];
-  const ROLE_HOME = { admin: 'dashboard', faculty: 'profile', staff: 'profile', student: 'directory' };
+  const ROLE_HOME = { admin: 'dashboard', faculty: 'profile', staff: 'profile', student: 'student-info' };
   const SESSION_KEY = 'nsuRdsSession';
   const ID_RE = /^(FAC|STF)\d{3,5}$/;
   const EMAIL_RE = /^[\w.+-]+@[\w-]+\.[a-zA-Z]{2,}$/;
@@ -30,13 +30,14 @@
       hash: '066388b74b9b99ff49de68f620ad72f9d1fec56bafafd646be2312df4a2b99f7' },
     { username: 'STF001', role: 'staff', linkedId: 'STF001', salt: 'nsu-rds|STF001',
       hash: '8291a3e5579981deab174c2d4a5c66b1a0011c0cd060516b8a3b2900c48351bd' },
-    { username: 'student', role: 'student', linkedId: null, salt: 'nsu-rds|student',
-      hash: '442deece466b3607ecfaad13b6335a1e1239d1aed7aeca57aff244e117c5b933' }
+    { username: '2610000042', role: 'student', linkedId: '2610000042', salt: 'nsu-rds|2610000042',
+      hash: '0d7196ffd5729e6c8915184a5e63433550089b41eb337dacaf206772a73ca987' }
   ];
 
   // ---------- State ----------
   const state = {
     people: [],
+    students: [],
     departments: [],
     user: null,
     dirty: false,
@@ -151,6 +152,7 @@
   function loadEmbedded() {
     state.people = csvToObjects(document.getElementById('faculty-data').textContent);
     state.departments = csvToObjects(document.getElementById('department-data').textContent);
+    state.students = csvToObjects(document.getElementById('student-data').textContent);
     populateSelects();
   }
 
@@ -198,7 +200,7 @@
     document.body.dataset.auth = 'in';
     document.body.dataset.role = account.role;
     const name = account.linkedId
-      ? (findPerson(account.linkedId) || {}).full_name || account.username
+      ? findRecordName(account.linkedId) || account.username
       : account.username === 'admin' ? 'Administrator' : 'Student';
     els.userName.textContent = name;
     els.userRole.textContent = { admin: 'Administrator', faculty: 'Faculty', staff: 'Staff', student: 'Student' }[account.role];
@@ -241,6 +243,44 @@
     return state.people.find(function (p) { return p.faculty_id === id; }) || null;
   }
 
+  function findStudent(id) {
+    return state.students.find(function (x) { return x.student_id === id; }) || null;
+  }
+
+  function findRecordName(id) {
+    const p = findPerson(id) || findStudent(id);
+    return p ? (p.full_name) : null;
+  }
+
+  // Student's own record card (students see only their own record)
+  function renderStudentCard() {
+    const card = document.getElementById('studentCard');
+    if (!card) return;
+    const acc = state.user;
+    if (!acc || acc.role !== 'student') { card.innerHTML = ''; return; }
+    const st = acc.linkedId ? findStudent(acc.linkedId) : null;
+    if (!st) {
+      card.innerHTML = '<p class="muted">No student record is linked to this account.</p>';
+      return;
+    }
+    const dept = state.departments.find(function (d) { return d.department_code === st.department_code; });
+    const item = function (label, value) {
+      return '<div class="profile-item"><dt>' + label + '</dt><dd>' + (value ? esc(value) : '<span class="muted">-</span>') + '</dd></div>';
+    };
+    card.innerHTML =
+      '<h3 class="panel-title">My student record</h3>' +
+      '<dl class="profile-list">' +
+        item('Full name', st.full_name) +
+        item('Student ID', st.student_id) +
+        item('Department', dept ? dept.department_name : st.department_code) +
+        item('Program', st.program) +
+        item('Batch', st.batch) +
+        item('Email', st.email) +
+        item('Mobile', st.phone) +
+        '<div class="profile-item"><dt>Academic status</dt><dd>' + esc(st.academic_status.replace('_', ' ').toLowerCase().replace(/^./, function (c) { return c.toUpperCase(); })) + '</dd></div>' +
+      '</dl>';
+  }
+
   function restoreSession() {
     let username = null;
     try { username = sessionStorage.getItem(SESSION_KEY); } catch (e) { username = null; }
@@ -281,14 +321,18 @@
 
   // ---------- Filtering & sorting ----------
   function getFiltered() {
+    if (currentRole() === 'student') return [];
     const text = els.search.value.trim().toLowerCase();
     const dept = els.deptFilter.value;
     const type = els.typeFilter.value;
     const status = els.statusFilter.value;
-    const student = currentRole() === 'student';
+    const role = currentRole();
+    const student = role === 'student';
+    const ownOnly = role === 'faculty' || role === 'staff';
 
     const list = state.people.filter(function (p) {
       if (student && p.person_type !== 'FACULTY') return false;
+      if (ownOnly && p.faculty_id !== state.user.linkedId) return false;
       const haystack = [p.faculty_id, p.full_name, p.email, p.phone].join(' ').toLowerCase();
       return (!text || haystack.indexOf(text) !== -1) &&
              (!dept || p.department_code === dept) &&
@@ -310,6 +354,7 @@
     renderTable();
     renderReports();
     renderProfile();
+    renderStudentCard();
     els.unsaved.hidden = !state.dirty;
   }
 
@@ -371,6 +416,7 @@
 
   function renderProfile() {
     const acc = state.user;
+    if (acc && acc.role === 'student') { els.profileCard.innerHTML = ''; return; }
     if (!acc || !acc.linkedId) {
       els.profileCard.innerHTML = '<p class="muted">No profile is linked to this account.</p>';
       return;
